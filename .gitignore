@@ -235,10 +235,6 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
-# Dataset files (don't upload raw datasets)
-data/*
-!data/.gitkeep
-
 # Environment variables
 .env
 
