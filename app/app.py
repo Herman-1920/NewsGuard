@@ -26,9 +26,7 @@ def load_models():
  
 
 TITLE_ARTICLE_LABELS={"0":"FAKE","1":"REAL","fake":"FAKE","real":"REAL"}
-CLICKBAIT_LABELS = {
-    "0":"REAL","1":"FAKE","not clickbait":"REAL","non-clickbait":"REAL","clickbait":"FAKE","real":"REAL","fake":"FAKE",
-}
+CLICKBAIT_LABELS = {"0":"NOT CLICKBAIT","1":"CLICKBAIT","not clickbait":"NOT CLICKBAIT","non-clickbait":"NOT CLICKBAIT","clickbait":"CLICKBAIT","real":"NOT CLICKBAIT","fake":"CLICKBAIT",}
 
 def predict(model,text,model_name):
     prediction=model.predict([text])[0]
@@ -52,7 +50,7 @@ def predict(model,text,model_name):
 def gauge(confidence,verdict):
     confidence=max(0,min(100,float(confidence)))
 
-    if verdict=="REAL":
+    if verdict=="REAL" or verdict=="NOT CLICKBAIT":
         color_stops=[
             (0, "#DC2626"),
             (0.5, "#FACC15"),
@@ -151,10 +149,16 @@ def detector_card(title,key,model,placeholder,height):
             verdict,confidence=result
             st.divider()
             st.markdown("**Detection result**")
-            if verdict=="REAL":
-                st.success("REAL")
+            if key == "clickbait":
+               if verdict == "NOT CLICKBAIT":
+                 st.success("NOT CLICKBAIT")
+               else:
+                 st.error("CLICKBAIT")
             else:
-                st.error("FAKE")
+              if verdict == "REAL":
+                 st.success("REAL")
+              else:
+                 st.error("FAKE")
             if confidence is not None and math.isfinite(confidence):
                 gauge(confidence,verdict)
             else:
