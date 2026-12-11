@@ -128,7 +128,7 @@ def gauge(confidence,verdict):
     )
     st.plotly_chart(
         fig,
-        use_container_width=True,
+        width="stretch",
         config={"displayModeBar": False}
     )
 def detector_card(title,key,model,placeholder,height):
@@ -136,7 +136,7 @@ def detector_card(title,key,model,placeholder,height):
         st.subheader(title)
         with st.form(key=f"{key}_form"):
             text=st.text_area("Enter text",placeholder=placeholder,height=height)
-            submitted=st.form_submit_button("Analyze",use_container_width=True)
+            submitted=st.form_submit_button("Analyze",width="stretch")
         if submitted:
             if not text.strip():
                 st.warning("Please enter some text.")
