@@ -134,7 +134,8 @@ def detector_card(title,key,model,placeholder,height):
         st.subheader(title)
         with st.form(key=f"{key}_form"):
             text=st.text_area("Enter text",placeholder=placeholder,height=height)
-            submitted=st.form_submit_button("Analyze",width="stretch")
+            button_text = {"title":"Title Analysis","article": "Article Analysis","clickbait": "Clickbait Analysis"}
+            submitted = st.form_submit_button(button_text[key],width="stretch")
         if submitted:
             if not text.strip():
                 st.warning("Please enter some text.")
