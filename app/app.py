@@ -131,5 +131,48 @@ def gauge(confidence,verdict):
         use_container_width=True,
         config={"displayModeBar": False}
     )
-def detector_card():
-  
+def detector_card(title,key,model,placeholder,height):
+    with st.container(border=True):
+        st.subheader(title)
+        with st.form(key=f"{key}_form"):
+            text=st.text_area("Enter text",placeholder=placeholder,height=height)
+            submitted=st.form_submit_button("Analyze",use_container_width=True)
+        if submitted:
+            if not text.strip():
+                st.warning("Please enter some text.")
+                st.session_state.pop(f"{key}_result",None)
+            else:
+                try:
+                    st.session_state[f"{key}_result"]=predict(model,text.strip(),key)
+                except Exception as e:
+                    st.error(f"Prediction error:{e}")
+        result=st.session_state.get(f"{key}_result")
+        if result:
+            verdict,confidence=result
+            st.divider()
+            st.markdown("**Detection result**")
+            if verdict=="REAL":
+                st.success("REAL")
+            else:
+                st.error("FAKE")
+            if confidence is not None and math.isfinite(confidence):
+                gauge(confidence,verdict)
+            else:
+                st.info("This model does not provide a probability score.")
+
+st.title("🔍 Fake News & Clickbait Detector")
+st.write("Here it can detect Article,Title and Clickbait")
+try:
+    models = load_models()
+except Exception as e:
+    st.error(f"Could not load models: {e}")
+    st.stop()
+
+c1, c2, c3 = st.columns(3, gap="large")
+with c1:
+    detector_card("📰 Title Detection","title",models["title"],"Enter a news headline...",160)
+with c2:
+    detector_card("📄 Article Detection", "article", models["article"],"Paste a complete news article...",260)
+with c3:
+    detector_card("🚨 Clickbait Detection", "clickbait", models["clickbait"],"Enter a headline...",160)
+st.divider()
