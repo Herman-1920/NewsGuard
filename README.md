@@ -6,7 +6,7 @@ NewsGuard is a small web app that gives you a quick first opinion on a piece of 
 
 
 
-It is built with machine learning and is meant as a helpful first check, not the final word. Always double-checks important news with trusted sources.
+It is built with machine learning and is meant as a helpful first check, not the final word. Always double-check important news with trusted sources.
 
 
 
@@ -14,15 +14,17 @@ It is built with machine learning and is meant as a helpful first check, not the
 
 
 
-\- Fake news detection: It checks if a news title or article is fake or real.
+\- Fake news detection: checks if a news title or article is fake or real.
 
-\- Clickbait detection: It checks if a headline is clickbait or not.
+\- Clickbait detection: checks if a headline is clickbait or not.
 
 
 
 \## Project structure
 
 
+
+```
 
 NewsGuard/
 
@@ -37,6 +39,8 @@ NewsGuard/
 &#x20; requirements.txt   libraries needed
 
 &#x20; README.md
+
+```
 
 
 
@@ -54,13 +58,13 @@ NewsGuard/
 
 
 
-1. We Cleaned the data at first then EDA was done on both datasets.
+1\. Cleaned the data and did EDA on both datasets.
 
 2\. Converted text to numbers using TF-IDF.
 
 3\. Trained classifiers with scikit-learn (Linear SVC and Logistic Regression).
 
-4\. Calibrated the models so that they give confidence scores.
+4\. Calibrated the models so they give confidence scores.
 
 5\. Saved the models and connected them to the app.
 
@@ -72,21 +76,39 @@ NewsGuard/
 
 1\. Clone the repo:
 
-&#x20;  git clone https://github.com/Herman-1920/NewsGuard.git
 
-&#x20;  cd NewsGuard
+
+```
+
+git clone https://github.com/Herman-1920/NewsGuard.git
+
+cd NewsGuard
+
+```
 
 
 
 2\. Install the libraries:
 
-&#x20;  pip install -r requirements.txt
+
+
+```
+
+pip install -r requirements.txt
+
+```
 
 
 
 3\. Run the app:
 
-&#x20;  streamlit run app/app.py
+
+
+```
+
+streamlit run app/app.py
+
+```
 
 
 
@@ -102,7 +124,7 @@ Python, pandas, scikit-learn, matplotlib, seaborn, Streamlit
 
 
 
-* Shibli Sadik Sifat
-* Sayeed Al Mahi Chowdhury
-* Fathin Noor Jahin
+\- \[Your name]
+
+\- \[Friend's name]
 
